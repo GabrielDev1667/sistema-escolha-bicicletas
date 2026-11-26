@@ -1,0 +1,63 @@
+// Schema do Banco de Dados - Sistema de Escolha de Bicicletas
+// Disciplinas: Server-Side (Prof. Camargo) + Banco de Dados (Prof. Edicarsia)
+// Banco: PostgreSQL (para suporte completo a Views, Triggers e Stored Procedures)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Tabela de Usuários (para autenticação JWT)
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  senha     String
+  nome      String
+  criadoEm  DateTime @default(now()) @map("criado_em")
+
+  @@map("usuarios")
+}
+
+// Tabela de Bicicletas
+model Bicicleta {
+  codigoBicicleta  String   @id @map("codigo_bicicleta")
+  quadroBicicleta  String   @map("quadro_bicicleta") // "15", "17" ou "18"
+  corBicicleta     String   @map("cor_bicicleta")
+  disponivel       Boolean  @default(true)
+  criadoEm         DateTime @default(now()) @map("criado_em")
+
+  escolhas         Escolha[]
+
+  @@map("bicicletas")
+}
+
+// Tabela de Interessados
+model Interessado {
+  idInteressado  Int      @id @default(autoincrement()) @map("id_interessado")
+  nome           String
+  fone           String
+  email          String   @unique
+  altura         Float    // em metros (ex: 1.70)
+  criadoEm       DateTime @default(now()) @map("criado_em")
+
+  escolhas       Escolha[]
+
+  @@map("interessados")
+}
+
+// Tabela de Escolhas (relacionamento N:N)
+model Escolha {
+  idEscolha         Int      @id @default(autoincrement()) @map("id_escolha")
+  dataEscolha       DateTime @default(now()) @map("data_escolha")
+  idInteressado     Int      @map("id_interessado")
+  codigoBicicleta   String   @map("codigo_bicicleta")
+
+  interessado       Interessado @relation(fields: [idInteressado], references: [idInteressado])
+  bicicleta         Bicicleta   @relation(fields: [codigoBicicleta], references: [codigoBicicleta])
+
+  @@map("escolhas")
+}
