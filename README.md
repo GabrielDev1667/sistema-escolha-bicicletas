@@ -34,7 +34,7 @@ npx prisma generate
 npm run dev
 ```
 
-Acesse: http://localhost:3000/api
+Acesse: http://localhost:3000/
 
 ## Banco de dados
 
