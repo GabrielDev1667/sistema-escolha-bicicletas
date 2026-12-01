@@ -52,4 +52,4 @@ Consulte as credenciais de demonstração fornecidas para a apresentação.
 
 ## Projeto acadêmico
 
-Projeto desenvolvido em dupla para avaliação N3.
+Projeto desenvolvido para avaliação N3.
