@@ -1,8 +1,3 @@
--- ============================================================
--- STORED PROCEDURES / FUNCTIONS - POSTGRESQL
--- Disciplina: Banco de Dados - Prof. Edicarsia
--- ============================================================
-
 -- ------------------------------------------------------------
 -- PROCEDURE 1: sp_registrar_escolha
 -- Recebe parâmetros e faz inserção + validação da regra de negócio

@@ -1,8 +1,3 @@
--- ============================================================
--- PARTE 2: DUAS VIEWS
--- Observação: Não podem ser iguais às consultas da atividade 1
--- ============================================================
-
 -- ------------------------------------------------------------
 -- VIEW 1: vw_resumo_interessado
 -- Objetivo: Facilitar a consulta de um "perfil resumido" do 

@@ -1,8 +1,3 @@
--- ============================================================
--- PARTE 1: TRÊS CONSULTAS COMPLEXAS
--- Disciplina: Banco de Dados - Prof. Edicarsia
--- Projeto: Sistema de Escolha de Bicicletas
--- ============================================================
 
 -- ------------------------------------------------------------
 -- CONSULTA 1 (mínimo 3 tabelas)
